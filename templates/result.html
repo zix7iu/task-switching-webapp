@@ -5,26 +5,32 @@
     <title>Results</title>
 </head>
 <body>
-    <h1>Game Results</h1>
+    <h1>Results</h1>
     <table border="1">
         <tr>
-            <th>Index of Trial</th>
+            <th>Session ID</th>
+            <th>Section</th>
+            <th>Index</th>
             <th>Type of Trial</th>
             <th>Number Shown</th>
             <th>User's Answer</th>
-            <th>Correct?</th>
+            <th>Correctness</th>
         </tr>
         {% for trial in trials %}
         <tr>
+            <td>{{ trial.game_id }}</td>
+            <td>{{ trial.section }}</td>
             <td>{{ trial.index }}</td>
             <td>{{ trial.type }}</td>
             <td>{{ trial.number }}</td>
             <td>{{ trial.user_guess }}</td>
-            <td>{{ 'Yes' if trial.correct else 'No' }}</td>
+            <td>{{ trial.correct }}</td>
         </tr>
         {% endfor %}
     </table>
-    <a href="{{ url_for('index') }}">Play Again</a>
+    <form action="/" method="get">
+        <button type="submit">Back to Home</button>
+    </form>
 </body>
 </html>
 

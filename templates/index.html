@@ -52,9 +52,9 @@
 <body>
     <div class="container">
         <h2>Welcome!</h2>
-        <p>In this game, your screen will display a single number against a colored background. Your task is to make decisions based on the color of the background and the displayed number.</p>
+        <p>In this game, your screen will display a single number from {1,2,3,4,6,7,8,9} against a colored background. Your task is to make decisions based on the color of the background and the displayed number.</p>
         
-        <h2>Gameplay Instructions:</h2>
+        <h2>Instructions:</h2>
         <ul>
             <li><strong>If the background color is blue,</strong> you need to determine whether the displayed number is higher or lower than 5.
                 <ul>
@@ -70,24 +70,24 @@
             </li>
         </ul>
 
-        <h2>Game Modes:</h2>
-        <p>The game unfolds in three modes, to be completed in sequence:</p>
+        <h2>Sections:</h2>
+        <p>The game unfolds in three sections, you will complete them in sequence after starting:</p>
         <ul>
             <li>In Section 1, you'll decide if numbers are odd or even for 60 trails, followed by 60 trails to determine if numbers are higher or lower than 5.</li>
             <li>In Section 2, you'll face a mode where the task alternates between odd-even and high-low judgments every five trials, for a total of 30 trials.</li>
             <li>In Section 3, you'll engage in 160 trials where the task for each trial is randomly chosen between odd-even and high-low judgments.</li>
         </ul>
+        <p>Get some practice before start! In the Practice Mode, you will have 10 random trails.</p>
 
     </div>
-    <form action="/" method="post">
-        <label for="mode">Choose a game mode:</label>
-        <select name="mode" id="mode">
-            <option value="section1">Section 1</option>
-            <option value="section2">Section 2</option>
-            <option value="section3">Section 3</option>
-        </select>
-        <button type="submit">Start Game</button>
+    <form action="/" method="post" style="text-align: center; margin: 0 auto; display: block;">
+        <button name="practice" type="submit" style="padding: 15px 30px; font-size: 20px; cursor: pointer; border: none; border-radius: 5px; background-color: #007BFF; color: white; margin: 10px;">Practice</button>
+    <form action="/" method="post" style="text-align: center; margin: 0 auto; display: block;">
+        <button name="Start" type="submit" style="padding: 15px 30px; font-size: 20px; cursor: pointer; border: none; border-radius: 5px; background-color: #007BFF; color: white; margin: 10px;">
+            Ready? Start Now
+        </button>
     </form>
+    
 </body>
 </html>
 
