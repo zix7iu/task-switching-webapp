@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Number Game Instructions</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #0a558c;
+            border-bottom: 2px solid #0a558c;
+            padding-bottom: 5px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        li ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        li ul li {
+            margin-bottom: 5px;
+            margin-top: 5px;
+        }
+        .key {
+            display: inline-block;
+            background-color: #e7e9eb;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome!</h2>
+        <p>In this game, your screen will display a single number against a colored background. Your task is to make decisions based on the color of the background and the displayed number.</p>
+        
+        <h2>Gameplay Instructions:</h2>
+        <ul>
+            <li><strong>If the background color is blue,</strong> you need to determine whether the displayed number is higher or lower than 5.
+                <ul>
+                    <li>Press <span class="key">X</span> if you think the number is higher than 5.</li>
+                    <li>Press <span class="key">Z</span> if you believe the number is lower than 5.</li>
+                </ul>
+            </li>
+            <li><strong>If the background color is pink,</strong> your goal is to decide if the number is odd or even.
+                <ul>
+                    <li>Press <span class="key">N</span> if you determine the number is odd.</li>
+                    <li>Press <span class="key">M</span> if you assess the number is even.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2>Game Modes:</h2>
+        <p>The game unfolds in three modes, to be completed in sequence:</p>
+        <ul>
+            <li>Begin with 60 trials where you will decide if numbers are odd or even, and another 60 trials to determine if numbers are higher or lower than 5.</li>
+            <li>Next, you'll face a mode where the task alternates between odd-even and high-low judgments every five trials, for a total of 30 trials.</li>
+            <li>Finally, engage in 160 trials where the task for each trial is randomly chosen between odd-even and high-low judgments.</li>
+        </ul>
+
+    </div>
+    <form action="/" method="post">
+        <label for="mode">Choose a game mode:</label>
+        <select name="mode" id="mode">
+            <option value="section1">Section 1</option>
+            <option value="section2">Section 2</option>
+            <option value="section3">Section 3</option>
+        </select>
+        <button type="submit">Start Game</button>
+    </form>
+</body>
+</html>
+

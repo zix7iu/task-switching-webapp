@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Results</title>
+</head>
+<body>
+    <h1>Game Results</h1>
+    <table border="1">
+        <tr>
+            <th>Index of Trial</th>
+            <th>Type of Trial</th>
+            <th>Number Shown</th>
+            <th>User's Answer</th>
+            <th>Correct?</th>
+        </tr>
+        {% for trial in trials %}
+        <tr>
+            <td>{{ trial.index }}</td>
+            <td>{{ trial.type }}</td>
+            <td>{{ trial.number }}</td>
+            <td>{{ trial.user_guess }}</td>
+            <td>{{ 'Yes' if trial.correct else 'No' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('index') }}">Play Again</a>
+</body>
+</html>
+
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Play Game</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .number-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; /* Use full viewport height */
+            color: white;
+            font-size: 10em; /* Large font size for the number */
+            transition: background-color 1.5s; /* Smooth background color transition */
+        }
+        .blue {
+            background-color: blue;
+        }
+        .pink {
+            background-color: pink;
+        }
+    </style>
+</head>
+<body>
+
+<div id="numberDisplay" class="number-display"></div>
+
+<!-- Invisible form for submitting guesses -->
+<form id="guessForm" action="{{ url_for('play') }}" method="post" style="display: none;">
+    <input type="hidden" id="guess" name="guess" value="">
+</form>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+// This would be provided by your Flask application
+var number = {{ number }};
+var color = "{{ color }}";
+
+$(document).ready(function() {
+    // Display the number with the appropriate background color
+    var display = $('#numberDisplay');
+    display.addClass(color);
+    display.text(number);
+
+    // Clear the number after 1500ms
+    setTimeout(function() {
+        display.text('');
+    }, 1500);
+
+    // Handle keyboard events
+    $(document).keydown(function(e) {
+        var guessValue = '';
+        if (color === 'blue') {
+            if(e.key === "X" || e.key === "x") {
+                guessValue = 'high';
+            } else if(e.key === "Z" || e.key === "z") {
+                guessValue = 'low';
+            }
+        } else if (color === 'pink') {
+            if(e.key === "N" || e.key === "n") {
+                guessValue = 'odd';
+            } else if(e.key === "M" || e.key === "m") {
+                guessValue = 'even';
+            }
+        }
+
+        // If a valid key was pressed and guessValue is set, submit the form
+        if(guessValue) {
+            $('#guess').val(guessValue);
+            $('#guessForm').submit();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
