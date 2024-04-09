@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session
 import random, uuid
 
 app = Flask(__name__)
-app.secret_key = 'your_very_secret_key'
+app.secret_key = 'lydia_s_secret_key'
 numbers = [1, 2, 3, 4, 6, 7, 8, 9]
 
 @app.route('/', methods=['GET', 'POST'])
