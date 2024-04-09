@@ -30,41 +30,46 @@ def play():
     if 'mode' not in session:
         return redirect(url_for('index'))
 
-    # Increment trial number at the start to correctly track trial count
+    # Increment trial number to correctly track trial count
     session['current_trial'] += 1
 
-    # Process the trial if it's not the first one (which is just for starting the game)
-    if session['current_trial'] > 1:
-        process_trial()
+    if session['section'] == 0:  # Practice mode
+        if session['current_trial'] > 10:
+            return redirect(url_for('result'))
+        
+        if session['current_trial'] > 1:
+            process_trial()
 
-    # For practice mode, check if 10 trials have been completed
-    if session['section'] == 0 and session['current_trial'] > 10:
-        return redirect(url_for('result'))
-    
-    # For Section 3, check if all trials have been completed
-    if session['section'] == 3 and session['current_trial'] > 310:
-        return redirect(url_for('result'))   
-
-    # For main game sections, check if the section's trials are complete
-    if session['current_trial'] <= get_total_trials(session['section']):
         number, color = get_next_trial(session['mode'], session['current_trial'], session['section'])
         session['current_number'] = number
         session['color'] = color
-        return render_template('play.html', number=number, color=color)
-    else:
-        # Automatically advance to the next section or go to results if all sections are complete
-        if session['section'] < 3:
-            session['section'] += 1
-            session['current_trial'] = 0  # Reset trial count for the new section
-            # Update mode for section transition: Randomize for Section 2, set to random for Section 3
-            session['mode'] = 'random' if session['section'] == 3 else random.choice(['OE_first', 'HL_first'])
-            return redirect(url_for('play'))
-        else:
+        return render_template('practice.html', number=number, color=color)
+    else:  # Main game sections
+        if session['section'] == 3 and session['current_trial'] > 310:
             return redirect(url_for('result'))
+        
+        if session['current_trial'] > get_total_trials(session['section']):
+            # Automatically advance to the next section or go to results if all sections are complete
+            if session['section'] < 3:
+                session['section'] += 1
+                session['current_trial'] = 1  # Reset trial count for the new section
+                session['mode'] = 'random' if session['section'] == 3 else random.choice(['OE_first', 'HL_first'])
+                return redirect(url_for('play'))
+            else:
+                return redirect(url_for('result'))
+        else:
+            if session['current_trial'] > 1:
+                process_trial()
+
+            number, color = get_next_trial(session['mode'], session['current_trial'], session['section'])
+            session['current_number'] = number
+            session['color'] = color
+            return render_template('play.html', number=number, color=color)
 
 @app.route('/result')
 def result():
     return render_template('result.html', trials=session['trials'])
+
 
 def process_trial():
     if 'guess' in request.form:

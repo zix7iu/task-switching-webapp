@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Practice Game</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            position: relative;
+            color: white; /* Ensures text is white regardless of background */
+        }
+        .number-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-size: 10em;
+            transition: background-color 1.5s;
+        }
+        .blue {
+            background-color: blue;
+        }
+        .pink {
+            background-color: pink;
+        }
+        .instruction {
+            position: absolute;
+            bottom: 20px;
+            font-size: 20px;
+        }
+        .left {
+            left: 20px;
+        }
+        .right {
+            right: 20px;
+        }
+    </style>
+</head>
+<body class="{{ color }}">
+
+<div id="numberDisplay" class="number-display {{ color }}">{{ number }}</div>
+
+<!-- Instructions are conditionally rendered based on the background color -->
+{% if color == 'blue' %}
+<div class="instruction left">Press <span style="background-color: #007BFF; color: white; padding: 2px 8px; border-radius: 4px;">Z</span> if the number is smaller than 5</div>
+<div class="instruction right">Press <span style="background-color: #007BFF; color: white; padding: 2px 8px; border-radius: 4px;">X</span> if the number is greater than 5</div>
+{% else %}
+<div class="instruction left">Press <span style="background-color: #F79EAC; color: white; padding: 2px 8px; border-radius: 4px;">N</span> if the number is odd</div>
+<div class="instruction right">Press <span style="background-color: #F79EAC; color: white; padding: 2px 8px; border-radius: 4px;">M</span> if the number is even</div>
+{% endif %}
+
+<form id="guessForm" action="{{ url_for('play') }}" method="post" style="display: none;">
+    <input type="hidden" id="guess" name="guess" value="">
+</form>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    // Clear the number after 1.5 seconds, keeping the instructions visible
+    setTimeout(function() {
+        $('#numberDisplay').text('');
+    }, 1500);
+
+    $(document).keydown(function(e) {
+        var guessValue = '';
+        if ("{{ color }}" === 'blue') {
+            if(e.key === "X" || e.key === "x") {
+                guessValue = 'high';
+            } else if(e.key === "Z" || e.key === "z") {
+                guessValue = 'low';
+            }
+        } else if ("{{ color }}" === 'pink') {
+            if(e.key === "N" || e.key === "n") {
+                guessValue = 'odd';
+            } else if(e.key === "M" || e.key === "m") {
+                guessValue = 'even';
+            }
+        }
+        if(guessValue) {
+            $('#guess').val(guessValue);
+            $('#guessForm').submit();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
