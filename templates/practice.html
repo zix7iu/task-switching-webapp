@@ -15,8 +15,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            font-size: 10em;
+            height: 100vh; /* Full height of the viewport */
+            font-size: 15vw; /* Font size scales with the width of the viewport */
             transition: background-color 1.5s;
         }
         .blue {
@@ -27,14 +27,27 @@
         }
         .instruction {
             position: absolute;
-            bottom: 20px;
-            font-size: 20px;
+            top: 50%; /* Center vertically */
+            transform: translateY(-50%); /* Adjust to center vertically */
+            font-size: 2vw; /* Scales with the viewport width */
+            text-align: center; /* Center the text */
+            padding: 0.5vw 1vw; /* Padding scaled with viewport width */
+            border-radius: 0.5vw; /* Border radius scaled with viewport width */
         }
         .left {
-            left: 20px;
+            left: 5%; /* Positioned towards the left side */
         }
         .right {
-            right: 20px;
+            right: 5%; /* Positioned towards the right side */
+        }
+        span {
+            background-color: #007BFF; /* Default blue for all span elements */
+            color: white;
+            padding: 0.3em; /* Slightly padding around text */
+            border-radius: 5px; /* Rounded corners */
+        }
+        .pink .instruction span {
+            background-color: #ED98A5; /* Pink background for pink section instructions */
         }
     </style>
 </head>
@@ -44,42 +57,49 @@
 
 <!-- Instructions are conditionally rendered based on the background color -->
 {% if color == 'blue' %}
-<div class="instruction left">Press <span style="background-color: #007BFF; color: white; padding: 2px 8px; border-radius: 4px;">Z</span> if the number is smaller than 5</div>
-<div class="instruction right">Press <span style="background-color: #007BFF; color: white; padding: 2px 8px; border-radius: 4px;">X</span> if the number is greater than 5</div>
+<div class="instruction left">Press <span>Z</span> if smaller than 5</div>
+<div class="instruction right">Press <span>X</span> if greater than 5</div>
 {% else %}
-<div class="instruction left">Press <span style="background-color: #F79EAC; color: white; padding: 2px 8px; border-radius: 4px;">N</span> if the number is odd</div>
-<div class="instruction right">Press <span style="background-color: #F79EAC; color: white; padding: 2px 8px; border-radius: 4px;">M</span> if the number is even</div>
+<div class="instruction left">Press <span>N</span> if it's odd</div>
+<div class="instruction right">Press <span>M</span> if it's even</div>
 {% endif %}
 
 <form id="guessForm" action="{{ url_for('play') }}" method="post" style="display: none;">
     <input type="hidden" id="guess" name="guess" value="">
+    <input type="hidden" id="rawKey" name="rawKey" value="">
 </form>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
-    // Clear the number after 1.5 seconds, keeping the instructions visible
     setTimeout(function() {
         $('#numberDisplay').text('');
     }, 1500);
 
     $(document).keydown(function(e) {
         var guessValue = '';
+        var rawKey = ''; 
         if ("{{ color }}" === 'blue') {
             if(e.key === "X" || e.key === "x") {
                 guessValue = 'high';
+                rawKey = 'X';
             } else if(e.key === "Z" || e.key === "z") {
                 guessValue = 'low';
+                rawKey = 'Z';
             }
         } else if ("{{ color }}" === 'pink') {
             if(e.key === "N" || e.key === "n") {
                 guessValue = 'odd';
+                rawKey = 'N';
             } else if(e.key === "M" || e.key === "m") {
                 guessValue = 'even';
+                rawKey = 'M';
             }
         }
+        
         if(guessValue) {
             $('#guess').val(guessValue);
+            $('#rawKey').val(rawKey); // Store the actual key pressed
             $('#guessForm').submit();
         }
     });

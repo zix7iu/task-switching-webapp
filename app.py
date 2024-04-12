@@ -30,19 +30,19 @@ def play():
     if 'mode' not in session:
         return redirect(url_for('index'))
 
-    # Increment trial number to correctly track trial count
-    session['current_trial'] += 1
-
     if session['section'] == 0:  # Practice mode
         if session['current_trial'] > 10:
             return redirect(url_for('result'))
         
-        if session['current_trial'] > 1:
+        if session['current_trial'] >= 1:
+            print(session['current_trial'])
             process_trial()
+            print(session['current_trial'])
 
         number, color = get_next_trial(session['mode'], session['current_trial'], session['section'])
         session['current_number'] = number
         session['color'] = color
+        session['current_trial'] += 1
         return render_template('practice.html', number=number, color=color)
     else:  # Main game sections
         if session['section'] == 3 and session['current_trial'] > 310:
@@ -52,44 +52,60 @@ def play():
             # Automatically advance to the next section or go to results if all sections are complete
             if session['section'] < 3:
                 session['section'] += 1
-                session['current_trial'] = 1  # Reset trial count for the new section
+                session['current_trial'] = 0  # Reset trial count for the new section
                 session['mode'] = 'random' if session['section'] == 3 else random.choice(['OE_first', 'HL_first'])
                 return redirect(url_for('play'))
             else:
                 return redirect(url_for('result'))
         else:
-            if session['current_trial'] > 1:
+            if session['current_trial'] >= 1:
                 process_trial()
 
             number, color = get_next_trial(session['mode'], session['current_trial'], session['section'])
+            print(number, color)
             session['current_number'] = number
             session['color'] = color
+            session['current_trial'] += 1
             return render_template('play.html', number=number, color=color)
 
 @app.route('/result')
 def result():
     return render_template('result.html', trials=session['trials'])
 
+def get_corresponding_answer(raw_key):
+    """ Translate the raw key press to a game-related answer """
+    mapping = {
+        'X': 'High',
+        'Z': 'Low',
+        'N': 'Odd',
+        'M': 'Even',
+    }
+    return mapping.get(raw_key.upper(), '')
 
 def process_trial():
+    print("processing")
     if 'guess' in request.form:
         guess = request.form['guess']
+        raw_key = request.form.get('rawKey', '').upper()
         trial_data = {
             'game_id': session['game_id'],
             'section': 'Practice' if session['section'] == 0 else f'Section {session["section"]}',
             'index': session['current_trial'],
             'type': 'High-Low' if session['color'] == 'blue' else 'Odd-Even',
             'number': session['current_number'],
+            'raw_guess': raw_key,  # Store the raw key press
+            'correspondence': get_corresponding_answer(raw_key),
             'user_guess': guess,
-            'correct': evaluate_guess(session['current_number'], session['color'], guess)
+            'correct': evaluate_guess(session['current_number'], session['color'], get_corresponding_answer(raw_key))
         }
+        print("Trial Index:", trial_data['index'])
         session['trials'].append(trial_data)
 
 def get_next_trial(mode, trial_index, section):
     if section == 0:  # Practice mode, random choice each trial
         color = random.choice(['pink', 'blue'])
     elif section in [1, 2]:  # Sections 1 and 2 logic based on mode
-        is_odd_even = ((trial_index - 1) // 60 % 2 == 0) if section == 1 else ((trial_index - 1) // 5 % 2 == 0)
+        is_odd_even = (trial_index // 60 % 2 == 0) if section == 1 else ((trial_index - 1) // 5 % 2 == 0)
         is_odd_even = not is_odd_even if mode == 'HL_first' else is_odd_even
         color = 'pink' if is_odd_even else 'blue'
     else:  # Section 3, random choice each trial
@@ -116,9 +132,9 @@ def get_total_trials(section):
 
 def evaluate_guess(number, color, guess):
     if color == 'blue':
-        return (guess == 'high' and number > 5) or (guess == 'low' and number <= 5)
+        return (guess == 'High' and number > 5) or (guess == 'Low' and number <= 5)
     else:
-        return (guess == 'odd' and number % 2 != 0) or (guess == 'even' and number % 2 == 0)
+        return (guess == 'Odd' and number % 2 != 0) or (guess == 'Even' and number % 2 == 0)
 
 if __name__ == '__main__':
     app.run(debug=True)

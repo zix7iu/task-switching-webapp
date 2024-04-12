@@ -15,8 +15,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            font-size: 10em;
+            height: 100vh; /* Full viewport height */
+            font-size: 15vw; /* Font size relative to the width of the viewport */
             transition: background-color 1.5s; /* Smooth transition for background color change */
         }
         .blue {
@@ -33,33 +33,38 @@
 
 <form id="guessForm" action="{{ url_for('play') }}" method="post" style="display: none;">
     <input type="hidden" id="guess" name="guess" value="">
+    <input type="hidden" id="rawKey" name="rawKey" value=""> 
 </form>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
-    // Clear the number after 1.5 seconds without turning the screen white
     setTimeout(function() {
-        $('#numberDisplay').text('');
+        $('#numberDisplay').text(''); // Clear the number after 1.5 seconds
     }, 1500);
 
     $(document).keydown(function(e) {
         var guessValue = '';
-        if ("{{ color }}" === 'blue') {
-            if(e.key === "X" || e.key === "x") {
-                guessValue = 'high';
-            } else if(e.key === "Z" || e.key === "z") {
+        var rawKey = ''; 
+        if(e.key === "X" || e.key === "x") {
+            guessValue = 'high';
+            rawKey = 'X';
+        } 
+        else if(e.key === "Z" || e.key === "z") {
                 guessValue = 'low';
-            }
-        } else if ("{{ color }}" === 'pink') {
-            if(e.key === "N" || e.key === "n") {
-                guessValue = 'odd';
-            } else if(e.key === "M" || e.key === "m") {
-                guessValue = 'even';
-            }
+                rawKey = 'Z';
         }
+        else if(e.key === "N" || e.key === "n") {
+                guessValue = 'odd';
+                rawKey = 'N';
+        } 
+        else if(e.key === "M" || e.key === "m") {
+                guessValue = 'even';
+                rawKey = 'M';
+        }     
         if(guessValue) {
             $('#guess').val(guessValue);
+            $('#rawKey').val(rawKey); // Store the actual key pressed
             $('#guessForm').submit();
         }
     });

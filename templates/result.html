@@ -3,6 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <title>Results</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
 </head>
 <body>
     <h1>Results</h1>
@@ -14,16 +28,18 @@
             <th>Type of Trial</th>
             <th>Number Shown</th>
             <th>User's Answer</th>
+            <th>Corresponding Answer</th>
             <th>Correctness</th>
         </tr>
         {% for trial in trials %}
         <tr>
             <td>{{ trial.game_id }}</td>
             <td>{{ trial.section }}</td>
-            <td>{{ trial.index-1 }}</td>
+            <td>{{ trial.index }}</td>
             <td>{{ trial.type }}</td>
             <td>{{ trial.number }}</td>
-            <td>{{ trial.user_guess }}</td>
+            <td>{{ trial.raw_guess }}</td>
+            <td>{{ trial.correspondence }}</td>
             <td>{{ trial.correct }}</td>
         </tr>
         {% endfor %}
@@ -33,5 +49,6 @@
     </form>
 </body>
 </html>
+
 
 
